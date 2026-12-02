@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
+import { IDIOMA_ES, traducirCategoria } from './traducciones';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 // API pública de ejercicios (wger). Devuelve { results: [ ... ] }
-// language=2 pide los nombres en inglés. Para probar el error, cambiar
+// language=4 pide solo los ejercicios que tienen traducción al español. Para probar el error, cambiar
 // temporalmente por: https://wger.de/api/v2/exerciseinfo/invalid-url/
-const API_URL = 'https://wger.de/api/v2/exerciseinfo/?language=2&limit=100';
+const API_URL = 'https://wger.de/api/v2/exerciseinfo/?language=4&limit=100';
 
 export default function EjercicioListScreen({ navigation }) {
   const [ejercicios, setEjercicios] = useState([]); // datos
@@ -62,9 +63,9 @@ export default function EjercicioListScreen({ navigation }) {
       renderItem={({ item }) => (
         // Se envía solo el id; el detalle hace su propia consulta
         <Pressable style={styles.fila} onPress={() => navigation.navigate('EjercicioDetail', { id: item.id })}>
-          {/* El nombre está dentro de translations; language 2 = inglés (así no se mezclan idiomas) */}
-          <Text style={styles.nombre}>{item.translations?.find((t) => t.language === 2)?.name ?? 'Sin nombre'}</Text>
-          <Text style={styles.categoria}>{item.category?.name}</Text>
+          {/* El nombre está dentro de translations; se elige la traducción al español */}
+          <Text style={styles.nombre}>{item.translations?.find((t) => t.language === IDIOMA_ES)?.name ?? 'Sin nombre'}</Text>
+          <Text style={styles.categoria}>{traducirCategoria(item.category?.name)}</Text>
         </Pressable>
       )}
     />

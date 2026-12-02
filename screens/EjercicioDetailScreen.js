@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { IDIOMA_ES, traducirCategoria } from './traducciones';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function EjercicioDetailScreen({ route }) {
@@ -43,15 +44,15 @@ export default function EjercicioDetailScreen({ route }) {
     );
   }
 
-  const traduccion = ejercicio.translations?.find((t) => t.language === 2); // 2 = inglés
-  const musculos = ejercicio.muscles?.map((m) => m.name_en || m.name).join(', ');
+  const traduccion = ejercicio.translations?.find((t) => t.language === IDIOMA_ES); // español
+  const musculos = ejercicio.muscles?.map((m) => m.name).join(', ');
   // La descripción viene con etiquetas HTML (<p>...): se quitan con una expresión regular
   const descripcion = (traduccion?.description ?? '').replace(/<[^>]*>/g, '');
 
   return (
     <ScrollView contentContainerStyle={styles.contenido}>
       <Text style={styles.titulo}>{traduccion?.name ?? 'Sin nombre'}</Text>
-      <Text>Categoría: {ejercicio.category?.name}</Text>
+      <Text>Categoría: {traducirCategoria(ejercicio.category?.name)}</Text>
       <Text>Músculos: {musculos || 'No indicado'}</Text>
       <Text style={styles.descripcion}>{descripcion || 'Sin descripción.'}</Text>
     </ScrollView>

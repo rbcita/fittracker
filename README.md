@@ -13,6 +13,7 @@ Proyecto integrador del curso Desarrollo de Aplicaciones Móviles con React Nati
 - `screens/RutinaScreen.js`: formulario y lista de ejercicios
 - `screens/EjercicioListScreen.js`: catálogo de ejercicios (API wger)
 - `screens/EjercicioDetailScreen.js`: detalle de un ejercicio (API wger)
+- `screens/traducciones.js`: idioma español y traducción de categorías
 
 ## Ejecutar
 ```bash
