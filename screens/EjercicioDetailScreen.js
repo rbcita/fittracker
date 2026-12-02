@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { IDIOMA_ES, traducirCategoria } from './traducciones';
+import { elegirTraduccion, traducirCategoria } from './traducciones';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function EjercicioDetailScreen({ route }) {
@@ -44,7 +44,7 @@ export default function EjercicioDetailScreen({ route }) {
     );
   }
 
-  const traduccion = ejercicio.translations?.find((t) => t.language === IDIOMA_ES); // español
+  const traduccion = elegirTraduccion(ejercicio.translations); // español, o inglés si no hay
   const musculos = ejercicio.muscles?.map((m) => m.name).join(', ');
   // La descripción viene con etiquetas HTML (<p>...): se quitan con una expresión regular
   const descripcion = (traduccion?.description ?? '').replace(/<[^>]*>/g, '');

@@ -16,3 +16,11 @@ export const CATEGORIAS = {
 
 // Si la categoría no está en la lista, se deja como viene
 export const traducirCategoria = (nombre) => CATEGORIAS[nombre] ?? nombre;
+
+// Elige la traducción en español; si no existe, usa la de inglés (language 2)
+export function elegirTraduccion(translations = []) {
+  return (
+    translations.find((t) => t.language === IDIOMA_ES) ??
+    translations.find((t) => t.language === 2)
+  );
+}
