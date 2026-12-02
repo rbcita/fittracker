@@ -43,7 +43,7 @@ export default function EjercicioDetailScreen({ route }) {
     );
   }
 
-  const traduccion = ejercicio.translations?.[0];
+  const traduccion = ejercicio.translations?.find((t) => t.language === 2); // 2 = inglés
   const musculos = ejercicio.muscles?.map((m) => m.name_en || m.name).join(', ');
   // La descripción viene con etiquetas HTML (<p>...): se quitan con una expresión regular
   const descripcion = (traduccion?.description ?? '').replace(/<[^>]*>/g, '');

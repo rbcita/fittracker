@@ -55,8 +55,8 @@ export default function EjercicioListScreen({ navigation }) {
       renderItem={({ item }) => (
         // Se envía solo el id; el detalle hace su propia consulta
         <Pressable style={styles.fila} onPress={() => navigation.navigate('EjercicioDetail', { id: item.id })}>
-          {/* El nombre está dentro de translations */}
-          <Text style={styles.nombre}>{item.translations?.[0]?.name ?? 'Sin nombre'}</Text>
+          {/* El nombre está dentro de translations; language 2 = inglés (así no se mezclan idiomas) */}
+          <Text style={styles.nombre}>{item.translations?.find((t) => t.language === 2)?.name ?? 'Sin nombre'}</Text>
           <Text style={styles.categoria}>{item.category?.name}</Text>
         </Pressable>
       )}
