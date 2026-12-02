@@ -6,11 +6,12 @@ export default function RutinaScreen({ navigation, ejercicios, onAgregar, onBorr
   const [nombre, setNombre] = useState('');
   const [series, setSeries] = useState('');
   const [reps, setReps] = useState('');
+  const [peso, setPeso] = useState(''); // peso en kg
   const [error, setError] = useState(''); // mensaje de validación
 
   function agregar() {
     // Validación: trim() descarta campos vacíos o con solo espacios
-    if (!nombre.trim() || !series.trim() || !reps.trim()) {
+    if (!nombre.trim() || !series.trim() || !reps.trim() || !peso.trim()) {
       setError('Completá todos los campos.');
       return;
     }
@@ -18,12 +19,19 @@ export default function RutinaScreen({ navigation, ejercicios, onAgregar, onBorr
       setError('Series y repeticiones deben ser mayores a 0.');
       return;
     }
+    // El peso puede ser 0 (peso corporal) o con decimales; acepta coma o punto
+    const pesoNumero = Number(peso.replace(',', '.'));
+    if (isNaN(pesoNumero) || pesoNumero < 0) {
+      setError('El peso debe ser un número válido (0 o más).');
+      return;
+    }
     setError('');
-    onAgregar({ id: Date.now().toString(), nombre: nombre.trim(), series, reps });
+    onAgregar({ id: Date.now().toString(), nombre: nombre.trim(), series, reps, peso: pesoNumero });
     // Se limpia el formulario
     setNombre('');
     setSeries('');
     setReps('');
+    setPeso('');
   }
 
   return (
@@ -32,6 +40,7 @@ export default function RutinaScreen({ navigation, ejercicios, onAgregar, onBorr
       <TextInput style={styles.input} placeholder="Ejercicio" value={nombre} onChangeText={setNombre} />
       <TextInput style={styles.input} placeholder="Series" value={series} onChangeText={setSeries} keyboardType="numeric" />
       <TextInput style={styles.input} placeholder="Repeticiones" value={reps} onChangeText={setReps} keyboardType="numeric" />
+      <TextInput style={styles.input} placeholder="Peso (kg)" value={peso} onChangeText={setPeso} keyboardType="decimal-pad" />
 
       {/* El error se muestra solo si existe */}
       {error !== '' && <Text style={styles.error}>{error}</Text>}
@@ -47,7 +56,7 @@ export default function RutinaScreen({ navigation, ejercicios, onAgregar, onBorr
         ListEmptyComponent={<Text style={styles.vacio}>Todavía no agregaste ejercicios.</Text>}
         renderItem={({ item }) => (
           <View style={styles.fila}>
-            <Text style={styles.texto}>{item.nombre}: {item.series} x {item.reps}</Text>
+            <Text style={styles.texto}>{item.nombre}: {item.series} x {item.reps} - {item.peso} kg</Text>
             <Pressable onPress={() => onBorrar(item.id)}>
               <Text style={styles.borrar}>Borrar</Text>
             </Pressable>
