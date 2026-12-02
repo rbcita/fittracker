@@ -3,9 +3,10 @@ import { elegirTraduccion, traducirCategoria } from './traducciones';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 // API pública de ejercicios (wger). Devuelve { results: [ ... ] }
-// language=2: ejercicios que tienen inglés (casi todos). Se muestra en español si existe. Para probar el error, cambiar
-// temporalmente por: https://wger.de/api/v2/exerciseinfo/invalid-url/
-const API_URL = 'https://wger.de/api/v2/exerciseinfo/?language=2&limit=100';
+// language=2: ejercicios que tienen inglés (casi todos). Se muestra en español si existe.
+// limit=10: trae solo 10 ejercicios.
+// Para probar el error, cambiar temporalmente por: https://wger.de/api/v2/exerciseinfo/invalid-url/
+const API_URL = 'https://wger.de/api/v2/exerciseinfo/?language=2&limit=10';
 
 export default function EjercicioListScreen({ navigation }) {
   const [ejercicios, setEjercicios] = useState([]); // datos
@@ -20,14 +21,7 @@ export default function EjercicioListScreen({ navigation }) {
       // fetch no falla con 404/500: hay que revisar response.ok
       if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
       const json = await respuesta.json();
-      // La API no ordena por relevancia: me quedo con los 3 primeros de cada categoría
-      const porCategoria = {}; // { Abs: 2, Legs: 3, ... } cuántos llevo de cada una
-      const elegidos = json.results.filter((e) => {
-        const cat = e.category?.name ?? 'Otros';
-        porCategoria[cat] = (porCategoria[cat] ?? 0) + 1;
-        return porCategoria[cat] <= 3;
-      });
-      setEjercicios(elegidos);
+      setEjercicios(json.results);
     } catch (e) {
       setError(`No se pudo cargar: ${e.message}`);
     } finally {
