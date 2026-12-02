@@ -1,27 +1,63 @@
 # FitTracker
 
-App móvil de seguimiento de entrenamientos (React Native + Expo).
+App móvil para registrar una rutina de gimnasio y consultar un catálogo de ejercicios (React Native + Expo).
 Proyecto integrador del curso Desarrollo de Aplicaciones Móviles con React Native (CIT FPUNA–KOICA).
+Estudiante: Rebecca Jazmin Caballero Ferreira
 
-## Qué incluye
-- **Semana 3:** formulario controlado (ejercicio, series, repeticiones y peso), validación con mensaje de error, alta y baja de ejercicios en una lista de estado.
-- **Semana 4:** navegación con Stack (3 pantallas en `screens/`), paso de parámetros (`id`) y estado compartido desde `App.js`.
-- **Semana 5:** consumo de una API pública de ejercicios (wger) con `fetch`, `FlatList`, estados de carga y error con botón **REINTENTAR**, y pantalla de detalle.
-- **Semana 6:** la rutina se guarda con **AsyncStorage** y se recupera al abrir la app. Pantalla **Lugar de entrenamiento**: pide permiso de ubicación en contexto, obtiene latitud, longitud y precisión con **expo-location**, y guarda el último lugar (también con AsyncStorage). Maneja permiso denegado y GPS desactivado.
+## Funcionalidades
+- **Rutina:** formulario para cargar ejercicio, series, repeticiones y peso, con validación. Se pueden agregar y borrar ejercicios, y la rutina se conserva al cerrar la app.
+- **Catálogo:** lista de ejercicios reales de la API pública [wger](https://wger.de), en español cuando hay traducción, con estados de carga y error (botón **REINTENTAR**).
+- **Detalle:** categoría, músculos y descripción de cada ejercicio.
+- **Lugar de entrenamiento:** registra la ubicación actual con el GPS (latitud, longitud y precisión) y la guarda.
 
-## Estructura
-- `App.js`: Stack Navigator y estado de la rutina (se carga y guarda con AsyncStorage)
-- `storage/rutinaStorage.js`: lectura y escritura con AsyncStorage (rutina y lugar de entrenamiento)
-- `screens/UbicacionScreen.js`: lugar de entrenamiento con GPS (expo-location)
-- `screens/RutinaScreen.js`: formulario y lista de ejercicios
-- `screens/EjercicioListScreen.js`: catálogo de ejercicios (API wger)
-- `screens/EjercicioDetailScreen.js`: detalle de un ejercicio (API wger)
-- `screens/traducciones.js`: español (o inglés si no hay traducción) y categorías traducidas
+## Avance por semana
+- **Semana 3:** formulario controlado, validación con mensaje de error, alta y baja en una lista de estado.
+- **Semana 4:** navegación con Stack, paso de parámetros (`id`) y estado compartido entre pantallas.
+- **Semana 5:** consumo de la API wger con `fetch`, `FlatList`, estados de carga y error, y pantalla de detalle.
+- **Semana 6:** persistencia con **AsyncStorage** (rutina y lugar de entrenamiento) y ubicación con **expo-location**: permiso pedido en contexto, permiso denegado y GPS desactivado.
+- **Semana 7:** refactorización en carpetas con responsabilidades claras. `App.js` solo monta la navegación; las peticiones, constantes, almacenamiento y componentes reutilizables quedaron separados.
 
-## Ejecutar
+## Instalación y ejecución
 ```bash
+git clone <URL del repositorio>
+cd fittracker
 npm install
-npx expo install --fix
 npx expo start
 ```
-Presioná `a` para abrir el emulador Android.
+Presioná `a` para abrir el emulador Android, o escaneá el QR con Expo Go.
+
+Para probar la ubicación en el emulador: **Extended controls > Location**.
+
+## Estructura del proyecto
+```
+fittracker/
+├── App.js                     # punto de entrada: NavigationContainer + AppNavigator
+├── navigation/
+│   └── AppNavigator.js        # Stack con las 4 pantallas
+├── screens/
+│   ├── RutinaScreen.js        # formulario y lista de la rutina
+│   ├── EjercicioListScreen.js # catálogo (API wger)
+│   ├── EjercicioDetailScreen.js # detalle de un ejercicio
+│   └── UbicacionScreen.js     # lugar de entrenamiento (GPS)
+├── components/
+│   ├── Boton.js               # botón reutilizable
+│   ├── Cargando.js            # indicador de carga
+│   ├── EstadoError.js         # mensaje de error + REINTENTAR
+│   └── FilaEjercicio.js       # fila de la rutina
+├── hooks/
+│   └── useRutina.js           # estado de la rutina + AsyncStorage
+├── services/
+│   └── ejerciciosService.js   # peticiones a la API wger
+├── storage/
+│   └── rutinaStorage.js       # lectura y escritura con AsyncStorage
+├── constants/
+│   ├── api.js                 # URL base, idiomas y límite del catálogo
+│   ├── colores.js             # colores de la app
+│   └── storage.js             # claves de AsyncStorage
+├── utils/
+│   └── traducciones.js        # idioma, categorías en español y limpieza de HTML
+└── assets/                    # íconos e imágenes
+```
+
+## Integrantes
+- Rebe
