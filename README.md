@@ -1,8 +1,7 @@
 # FitTracker
 
-App móvil para registrar una rutina de gimnasio y consultar un catálogo de ejercicios (React Native + Expo).
-Proyecto integrador del curso Desarrollo de Aplicaciones Móviles con React Native (CIT FPUNA–KOICA).
-Estudiante: Rebecca Jazmin Caballero Ferreira
+App móvil para registrar una rutina de gimnasio y consultar un catálogo de ejercicios (React Native + Expo).Proyecto integrador del curso Desarrollo de Aplicaciones Móviles con React Native (CIT FPUNA–KOICA).
+ 
 
 ## Funcionalidades
 - **Rutina:** formulario para cargar ejercicio, series, repeticiones y peso, con validación. Se pueden agregar y borrar ejercicios, y la rutina se conserva al cerrar la app.
@@ -19,7 +18,7 @@ Estudiante: Rebecca Jazmin Caballero Ferreira
 
 ## Instalación y ejecución
 ```bash
-git clone <URL del repositorio>
+git clone <https://github.com/rbcita/fittracker>
 cd fittracker
 npm install
 npx expo start
@@ -60,4 +59,4 @@ fittracker/
 ```
 
 ## Integrantes
-- Rebe
+- Rebecca Jazmin Caballero Ferreira
