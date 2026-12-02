@@ -68,6 +68,10 @@ export default function RutinaScreen({ navigation, ejercicios, onAgregar, onBorr
       <Pressable style={styles.boton} onPress={() => navigation.navigate('EjercicioList')}>
         <Text style={styles.botonTexto}>Ver catálogo de ejercicios</Text>
       </Pressable>
+
+      <Pressable style={styles.boton} onPress={() => navigation.navigate('Ubicacion')}>
+        <Text style={styles.botonTexto}>Lugar de entrenamiento</Text>
+      </Pressable>
     </View>
   );
 }
