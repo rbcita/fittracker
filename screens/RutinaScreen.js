@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import Boton from '../components/Boton';
+import FilaEjercicio from '../components/FilaEjercicio';
+import { COLORES } from '../constants/colores';
 
 export default function RutinaScreen({ navigation, ejercicios, onAgregar, onBorrar }) {
   // Formulario controlado: un useState por campo
@@ -45,45 +48,26 @@ export default function RutinaScreen({ navigation, ejercicios, onAgregar, onBorr
       {/* El error se muestra solo si existe */}
       {error !== '' && <Text style={styles.error}>{error}</Text>}
 
-      <Pressable style={styles.boton} onPress={agregar}>
-        <Text style={styles.botonTexto}>Agregar ejercicio</Text>
-      </Pressable>
+      <Boton titulo="Agregar ejercicio" onPress={agregar} />
 
       {/* Lista del estado: alta (arriba) y baja (botón Borrar) */}
       <FlatList
         data={ejercicios}
         keyExtractor={(item) => item.id}
         ListEmptyComponent={<Text style={styles.vacio}>Todavía no agregaste ejercicios.</Text>}
-        renderItem={({ item }) => (
-          <View style={styles.fila}>
-            <Text style={styles.texto}>{item.nombre}: {item.series} x {item.reps} - {item.peso} kg</Text>
-            <Pressable onPress={() => onBorrar(item.id)}>
-              <Text style={styles.borrar}>Borrar</Text>
-            </Pressable>
-          </View>
-        )}
+        renderItem={({ item }) => <FilaEjercicio ejercicio={item} onBorrar={() => onBorrar(item.id)} />}
       />
 
-      {/* Navega a otra pantalla del Stack */}
-      <Pressable style={styles.boton} onPress={() => navigation.navigate('EjercicioList')}>
-        <Text style={styles.botonTexto}>Ver catálogo de ejercicios</Text>
-      </Pressable>
-
-      <Pressable style={styles.boton} onPress={() => navigation.navigate('Ubicacion')}>
-        <Text style={styles.botonTexto}>Lugar de entrenamiento</Text>
-      </Pressable>
+      {/* Navegan a otras pantallas del Stack */}
+      <Boton titulo="Ver catálogo de ejercicios" onPress={() => navigation.navigate('EjercicioList')} />
+      <Boton titulo="Lugar de entrenamiento" onPress={() => navigation.navigate('Ubicacion')} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, backgroundColor: '#fff' },
-  input: { borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 10, marginBottom: 8 },
-  error: { color: '#c62828', marginBottom: 8 },
-  boton: { backgroundColor: '#1565C0', borderRadius: 8, padding: 12, alignItems: 'center', marginVertical: 8 },
-  botonTexto: { color: '#fff', fontWeight: 'bold' },
-  fila: { flexDirection: 'row', justifyContent: 'space-between', padding: 12, backgroundColor: '#f3f6fb', borderRadius: 8, marginBottom: 6 },
-  texto: { flex: 1 },
-  borrar: { color: '#c62828', fontWeight: 'bold' },
-  vacio: { textAlign: 'center', color: 'gray', marginTop: 16 },
+  container: { flex: 1, padding: 16, backgroundColor: COLORES.fondo },
+  input: { borderWidth: 1, borderColor: COLORES.borde, borderRadius: 8, padding: 10, marginBottom: 8 },
+  error: { color: COLORES.peligro, marginBottom: 8 },
+  vacio: { textAlign: 'center', color: COLORES.textoSecundario, marginTop: 16 },
 });

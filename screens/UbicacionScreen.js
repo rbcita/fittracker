@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import * as Location from 'expo-location';
+import Boton from '../components/Boton';
+import { COLORES } from '../constants/colores';
 import { borrarUbicacion, guardarUbicacion, leerUbicacion } from '../storage/rutinaStorage';
 
 export default function UbicacionScreen() {
@@ -92,31 +94,24 @@ export default function UbicacionScreen() {
       {loading ? (
         <ActivityIndicator size="large" style={styles.cargando} />
       ) : (
-        <Pressable style={styles.boton} onPress={registrar}>
-          <Text style={styles.botonTexto}>Registrar ubicación actual</Text>
-        </Pressable>
+        <Boton titulo="Registrar ubicación actual" onPress={registrar} />
       )}
 
       {ubicacion && (
-        <Pressable style={[styles.boton, styles.botonBorrar]} onPress={borrar}>
-          <Text style={styles.botonTexto}>Borrar lugar guardado</Text>
-        </Pressable>
+        <Boton titulo="Borrar lugar guardado" variante="peligro" onPress={borrar} />
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, backgroundColor: '#fff' },
-  explicacion: { color: 'gray', marginBottom: 16 },
-  tarjeta: { padding: 16, backgroundColor: '#f3f6fb', borderRadius: 8, marginBottom: 8 },
+  container: { flex: 1, padding: 16, backgroundColor: COLORES.fondo },
+  explicacion: { color: COLORES.textoSecundario, marginBottom: 16 },
+  tarjeta: { padding: 16, backgroundColor: COLORES.fondoTarjeta, borderRadius: 8, marginBottom: 8 },
   subtitulo: { fontSize: 16, fontWeight: 'bold', marginBottom: 6 },
-  fecha: { color: 'gray', marginTop: 6 },
-  enlace: { color: '#1565C0', fontWeight: 'bold', marginTop: 8 },
-  vacio: { textAlign: 'center', color: 'gray', marginVertical: 16 },
-  error: { color: '#c62828', marginVertical: 8 },
+  fecha: { color: COLORES.textoSecundario, marginTop: 6 },
+  enlace: { color: COLORES.primario, fontWeight: 'bold', marginTop: 8 },
+  vacio: { textAlign: 'center', color: COLORES.textoSecundario, marginVertical: 16 },
+  error: { color: COLORES.peligro, marginVertical: 8 },
   cargando: { marginVertical: 16 },
-  boton: { backgroundColor: '#1565C0', borderRadius: 8, padding: 12, alignItems: 'center', marginVertical: 8 },
-  botonBorrar: { backgroundColor: '#c62828' },
-  botonTexto: { color: '#fff', fontWeight: 'bold' },
 });

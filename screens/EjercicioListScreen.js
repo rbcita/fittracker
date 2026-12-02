@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { elegirTraduccion, traducirCategoria } from './traducciones';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-
-// API pública de ejercicios (wger). Devuelve { results: [ ... ] }
-// language=2: ejercicios que tienen inglés (casi todos). Se muestra en español si existe.
-// limit=10: trae solo 10 ejercicios.
-// Para probar el error, cambiar temporalmente por: https://wger.de/api/v2/exerciseinfo/invalid-url/
-const API_URL = 'https://wger.de/api/v2/exerciseinfo/?language=2&limit=10';
+import { FlatList, Pressable, StyleSheet, Text } from 'react-native';
+import Cargando from '../components/Cargando';
+import EstadoError from '../components/EstadoError';
+import { COLORES } from '../constants/colores';
+import { obtenerEjercicios } from '../services/ejerciciosService';
+import { elegirTraduccion, traducirCategoria } from '../utils/traducciones';
 
 export default function EjercicioListScreen({ navigation }) {
   const [ejercicios, setEjercicios] = useState([]); // datos
@@ -17,11 +15,7 @@ export default function EjercicioListScreen({ navigation }) {
     setLoading(true);
     setError('');
     try {
-      const respuesta = await fetch(API_URL);
-      // fetch no falla con 404/500: hay que revisar response.ok
-      if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
-      const json = await respuesta.json();
-      setEjercicios(json.results);
+      setEjercicios(await obtenerEjercicios());
     } catch (e) {
       setError(`No se pudo cargar: ${e.message}`);
     } finally {
@@ -34,20 +28,8 @@ export default function EjercicioListScreen({ navigation }) {
     cargar();
   }, []);
 
-  if (loading) {
-    return <View style={styles.centro}><ActivityIndicator size="large" /><Text>Cargando...</Text></View>;
-  }
-
-  if (error) {
-    return (
-      <View style={styles.centro}>
-        <Text style={styles.error}>{error}</Text>
-        <Pressable style={styles.boton} onPress={cargar}>
-          <Text style={styles.botonTexto}>REINTENTAR</Text>
-        </Pressable>
-      </View>
-    );
-  }
+  if (loading) return <Cargando texto="Cargando..." />;
+  if (error) return <EstadoError mensaje={error} onReintentar={cargar} />;
 
   return (
     <FlatList
@@ -67,12 +49,8 @@ export default function EjercicioListScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  centro: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
-  fila: { padding: 16, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#eee' },
+  fila: { padding: 16, backgroundColor: COLORES.fondo, borderBottomWidth: 1, borderBottomColor: COLORES.separador },
   nombre: { fontSize: 16, fontWeight: 'bold' },
-  categoria: { color: 'gray', marginTop: 2 },
-  error: { color: '#c62828', textAlign: 'center', marginBottom: 12 },
-  boton: { backgroundColor: '#1565C0', borderRadius: 8, paddingVertical: 10, paddingHorizontal: 20 },
-  botonTexto: { color: '#fff', fontWeight: 'bold' },
-  vacio: { textAlign: 'center', marginTop: 30, color: 'gray' },
+  categoria: { color: COLORES.textoSecundario, marginTop: 2 },
+  vacio: { textAlign: 'center', marginTop: 30, color: COLORES.textoSecundario },
 });

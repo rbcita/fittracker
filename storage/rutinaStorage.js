@@ -1,9 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { CLAVE_RUTINA, CLAVE_UBICACION } from '../constants/storage';
 
 // AsyncStorage guarda solo texto: JSON.stringify al guardar y JSON.parse al leer.
-// Cada dato se identifica con una clave única.
-const CLAVE_RUTINA = 'rutina';
-const CLAVE_UBICACION = 'ubicacion';
 
 // --- Rutina (lista de ejercicios) ---
 export async function guardarRutina(ejercicios) {

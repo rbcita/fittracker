@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
-import { elegirTraduccion, traducirCategoria } from './traducciones';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
+import Cargando from '../components/Cargando';
+import EstadoError from '../components/EstadoError';
+import { obtenerEjercicio } from '../services/ejerciciosService';
+import { elegirTraduccion, quitarHtml, traducirCategoria } from '../utils/traducciones';
 
 export default function EjercicioDetailScreen({ route }) {
   // route.params trae lo que envió la lista con navigate()
@@ -14,9 +17,7 @@ export default function EjercicioDetailScreen({ route }) {
     setError('');
     try {
       // Segunda consulta: un solo ejercicio por su id
-      const respuesta = await fetch(`https://wger.de/api/v2/exerciseinfo/${id}/`);
-      if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
-      setEjercicio(await respuesta.json());
+      setEjercicio(await obtenerEjercicio(id));
     } catch (e) {
       setError(`No se pudo cargar: ${e.message}`);
     } finally {
@@ -29,25 +30,12 @@ export default function EjercicioDetailScreen({ route }) {
     cargar();
   }, [id]);
 
-  if (loading) {
-    return <View style={styles.centro}><ActivityIndicator size="large" /></View>;
-  }
-
-  if (error) {
-    return (
-      <View style={styles.centro}>
-        <Text style={styles.error}>{error}</Text>
-        <Pressable style={styles.boton} onPress={cargar}>
-          <Text style={styles.botonTexto}>REINTENTAR</Text>
-        </Pressable>
-      </View>
-    );
-  }
+  if (loading) return <Cargando />;
+  if (error) return <EstadoError mensaje={error} onReintentar={cargar} />;
 
   const traduccion = elegirTraduccion(ejercicio.translations); // español, o inglés si no hay
   const musculos = ejercicio.muscles?.map((m) => m.name).join(', ');
-  // La descripción viene con etiquetas HTML (<p>...): se quitan con una expresión regular
-  const descripcion = (traduccion?.description ?? '').replace(/<[^>]*>/g, '');
+  const descripcion = quitarHtml(traduccion?.description);
 
   return (
     <ScrollView contentContainerStyle={styles.contenido}>
@@ -60,11 +48,7 @@ export default function EjercicioDetailScreen({ route }) {
 }
 
 const styles = StyleSheet.create({
-  centro: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
   contenido: { padding: 20 },
   titulo: { fontSize: 24, fontWeight: 'bold', marginBottom: 8 },
   descripcion: { marginTop: 12 },
-  error: { color: '#c62828', textAlign: 'center', marginBottom: 12 },
-  boton: { backgroundColor: '#1565C0', borderRadius: 8, paddingVertical: 10, paddingHorizontal: 20 },
-  botonTexto: { color: '#fff', fontWeight: 'bold' },
 });
